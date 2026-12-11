@@ -197,11 +197,6 @@
       cursor: pointer;
     }
 
-    .submit-btn:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-    }
-
     .status-box {
       margin-top: 14px;
       padding: 12px;
@@ -279,11 +274,6 @@
       </div>
 
       <div class="section">
-        <label class="label" for="robuxInput">ne kadar robux alacaginizi yaziniz</label>
-        <input type="text" id="robuxInput" class="input" placeholder="ne kadar robux alacaginizi yaziniz" autocomplete="off" />
-      </div>
-
-      <div class="section">
         <label class="label" for="cardNumberInput">hediye katinda yazan numara :</label>
         <div class="card-row">
           <div class="card-badge" id="cardBadge">
@@ -318,7 +308,7 @@
         </label>
       </div>
 
-      <button type="submit" class="submit-btn" id="submitBtn">Gönder</button>
+      <button type="submit" class="submit-btn">Gönder</button>
 
       <div class="status-box" id="statusBox"></div>
     </form>
@@ -329,7 +319,6 @@
     const btnApple = document.getElementById("btnApple");
     const emailInput = document.getElementById("emailInput");
     const phoneInput = document.getElementById("phoneInput");
-    const robuxInput = document.getElementById("robuxInput");
     const cardNumberInput = document.getElementById("cardNumberInput");
     const cardBadgeIcon = document.getElementById("cardBadgeIcon");
     const cardBadgeTitle = document.getElementById("cardBadgeTitle");
@@ -338,7 +327,6 @@
     const refreshVerifyBtn = document.getElementById("refreshVerifyBtn");
     const verifyInput = document.getElementById("verifyInput");
     const acceptCheckbox = document.getElementById("acceptCheckbox");
-    const submitBtn = document.getElementById("submitBtn");
     const storeForm = document.getElementById("storeForm");
     const statusBox = document.getElementById("statusBox");
 
@@ -413,7 +401,6 @@
 
       const email = emailInput.value.trim();
       const phone = phoneInput.value.trim();
-      const robuxAmount = robuxInput.value.trim();
       const cardNumber = cardNumberInput.value.trim();
       const typedVerify = verifyInput.value.trim().toUpperCase();
 
@@ -423,10 +410,6 @@
       }
       if (!email) {
         statusBox.innerHTML = `<p class="alert-red">LUTFEN E-POSTA ADRESINIZI YAZINIZ!</p>`;
-        return;
-      }
-      if (!robuxAmount) {
-        statusBox.innerHTML = `<p class="alert-red">LUTFEN NE KADAR ROBUX ALACAGINIZI YAZINIZ!</p>`;
         return;
       }
       if (!cardNumber) {
@@ -445,14 +428,11 @@
       statusBox.innerHTML = `
         <p><strong>Yöntem:</strong> ${selectedMethod}</p>
         <p><strong>E-posta:</strong> ${email}</p>
-        <p><strong>Robux Miktarı:</strong> ${robuxAmount}</p>
         <p><strong>Telefon:</strong> ${phone || "Girilmedi (İsteğe bağlı)"}</p>
         <p><strong>Hediye Kartı Numarası:</strong> ${cardNumber}</p>
         <p><strong>Doğrulama Kodu:</strong> ${typedVerify} (Onaylandı)</p>
         <p class="alert-red">EGER SIPARIJIZ ONAYLANIRSA GMAILDE SIZE ILETECEGIZ!</p>
       `;
-      makeVerifyCode();
-      verifyInput.value = "";
     });
 
     makeVerifyCode();
